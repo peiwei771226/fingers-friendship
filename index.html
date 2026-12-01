@@ -4,6 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5a5fbd">
+<meta name="description" content="2026畢業旅行">
+<!-- 分享連結時的預覽縮圖（LINE、Facebook、Messenger 等）：圖片要放完整網址 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="十指緊扣之旅">
+<meta property="og:title" content="十指緊扣之旅 2026/12/12–13">
+<meta property="og:description" content="2026畢業旅行">
+<meta property="og:url" content="https://peiwei771226.github.io/fingers-friendship/">
+<meta property="og:image" content="https://peiwei771226.github.io/fingers-friendship/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="十指緊扣之旅 2026/12/12–13：六位旅伴的手繪合照">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="十指緊扣之旅 2026/12/12–13">
+<meta name="twitter:description" content="2026畢業旅行">
+<meta name="twitter:image" content="https://peiwei771226.github.io/fingers-friendship/og-image.jpg">
 <title>十指緊扣之旅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,31 +282,6 @@ a { color: var(--green); }
 .rl-nav { margin: 8px 6px 2px; width: calc(100% - 12px); justify-content: center; font-size: 13.5px; padding: 8px 12px; }
 .rl-note { margin: 6px 8px 0; font-size: 11px; color: var(--ink-mute); }
 
-/* ---------- 手機 ---------- */
-@media (max-width: 860px) {
-  .layout { display: flex; flex-direction: column; height: auto; min-height: 100vh; }
-  .map { order: -1; position: sticky; top: 0; z-index: 10; height: 46vh; border-bottom: 2px solid var(--line); box-shadow: 0 6px 16px rgba(80, 60, 30, .12); transition: height .25s; }
-  .map.is-collapsed { height: 46px; }
-  .map.is-collapsed .map__canvas, .map.is-collapsed .map__bar, .map.is-collapsed .route-list { display: none; }
-  .map-toggle {
-    display: flex; position: absolute; right: 10px; top: 8px; z-index: 950; align-items: center; gap: 4px;
-    padding: 4px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--green);
-    font-family: var(--round); font-size: 13px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12);
-  }
-  .map__bar { left: 8px; bottom: 8px; gap: 6px; max-width: calc(100% - 16px); }
-  .btn { padding: 6px 11px; font-size: 12.5px; }
-  .map__bar .lbl-long { display: none; }
-  .map__bar .lbl-short { display: inline; }
-  .map__bar { flex-wrap: nowrap; }
-  .route-list { top: 46px; left: 8px; width: calc(100% - 16px); max-height: calc(100% - 150px); border-radius: 14px; }
-  .leaflet-control-zoom { display: none; }
-  .panel { overflow: visible; padding: 58px 16px 28px; }
-  .trip-name { font-size: 26px; }
-  .stats { gap: 6px; }
-  .stat__num { font-size: 16px; }
-  .stat__label { letter-spacing: .06em; }
-}
-
 /* ================= NANASTYLE 色系覆寫 =================
    漸層上：白字＋毛玻璃（標題卡、每日摘要、日期列）
    紙面卡：時間軸卡片、司機清單（深墨字）
@@ -353,7 +345,6 @@ a { color: var(--green); }
 .masthead--art { margin-top: 0; }
 .banner-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgba(30, 20, 80, .28)); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-@media (max-width: 860px) { .panel { padding-top: 16px; } }
 
 /* ================= 閱讀與點擊尺寸（全版） ================= */
 .desc { font-size: 15px; line-height: 1.7; }
@@ -368,53 +359,38 @@ a { color: var(--green); }
 .rl-next { font-size: 12.5px; }
 .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .card-actions .more-btn { margin-top: 0; }
-.nav-here {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 999px;
-  background: var(--btn-ink); color: var(--btn-ink-fg); text-decoration: none; font-size: 13px; font-weight: 600;
-}
-.nav-here svg { width: 15px; height: 15px; transform: rotate(45deg); }
-.nav-here:hover { filter: brightness(1.15); }
 
-/* ================= 手機版 ================= */
+/* ================= 手機版：閱讀優先。行程在上，地圖是底部抽屜 ================= */
+.sheet-head { display: none; }
+.desc, .more, .sources, .card h3 { overflow-wrap: break-word; }
 @media (max-width: 860px) {
-  /* 地圖：預設收成細列，點了才展開 */
-  .map { height: 46vh; border-bottom: 0; }
-  .map.is-route-mode { height: 64vh; }
-  .map.is-collapsed { height: 52px; box-shadow: 0 6px 16px rgba(30, 20, 80, .18); }
-  /* 收合時地圖仍保留尺寸（只是看不到），Leaflet 才不會因為 0 大小算出 NaN */
-  .map.is-collapsed .map__canvas { display: block; visibility: hidden; }
-  .map-toggle {
-    top: 8px; right: 8px; min-height: 44px; padding: 0 16px; font-family: var(--sans); font-size: 14px; font-weight: 600;
-    background: var(--btn-white); color: var(--btn-white-fg); border: 0; box-shadow: 0 6px 18px rgba(40, 30, 90, .25);
-  }
-  .map.is-collapsed .map-toggle {
-    inset: 0; width: 100%; height: 52px; border-radius: 0; justify-content: space-between; gap: 12px; padding: 0 16px;
-    background: rgba(70, 62, 150, .78); color: #fff; border-bottom: 1px solid var(--frost-line); box-shadow: none;
+  :root { --peek: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  html, body { height: auto; }
+  body { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  .layout { display: block; height: auto; min-height: 100vh; min-height: 100dvh; }
+  .panel { overflow: visible; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(var(--peek) + 32px); }
+
+  /* 合照縮小 */
+  .banner-art { width: auto; max-width: 100%; max-height: 180px; margin: 0 auto; }
+
+  /* 日期／語言列：捲動時固定在頂端 */
+  .toolbar {
+    position: sticky; top: 0; z-index: 30; margin: 12px -16px 12px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px;
+    background: rgba(90, 84, 180, .72); border-bottom: 1px solid var(--frost-line);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   }
-  .mt-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-  .mt-num { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0 8px; border-radius: 50%; background: #fff; color: #5257c4; font-size: 13px; font-weight: 700; vertical-align: 1px; }
-  .mt-act { flex: none; font-weight: 600; }
+  :root[data-theme="dark"] .toolbar { background: rgba(36, 33, 72, .84); }
+  .day-btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .seg { padding: 0; }
+  .seg button { min-height: 44px; padding: 0 14px; font-size: 14.5px; }
+  .theme-btn { width: 44px; height: 44px; font-size: 18px; }
 
-  /* 地圖按鈕移到上方，底部留給路線面板；標籤縮短 */
-  .map__bar { top: 8px; bottom: auto; left: 8px; max-width: calc(100% - 110px); gap: 6px; }
-  .btn { min-height: 44px; padding: 0 12px; font-size: 13px; }
-
-  /* 司機路線清單：底部滑出面板 */
-  .route-list {
-    top: auto; left: 0; right: 0; bottom: 18px; width: 100%; max-height: 58%;
-    border-radius: 18px 18px 0 0; border-bottom: 0; box-shadow: 0 -8px 24px rgba(30, 20, 80, .25);
-  }
-  .route-list::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line); }
-  .route-list__head { min-height: 60px; padding: 12px 12px 8px 16px; }
-  .route-list__title { cursor: pointer; }
-  .route-list__fold { width: 44px; height: 44px; }
-  .route-list .seg button { min-height: 36px; padding: 0 12px; font-size: 13px; }
-  .rl-item { padding: 10px 8px; }
-
-  /* 首屏：合照縮小、行程往上提 */
-  .panel { padding: 16px 16px 32px; }
-  .banner-art { width: auto; max-width: 100%; max-height: 180px; margin: 0 auto; }
+  /* 每日摘要 */
+  .daybox { padding: 16px; scroll-margin-top: 76px; }
+  .day-sub { font-size: 15px; line-height: 1.7; }
+  .stats { gap: 6px; }
+  .stat__num { font-size: 16px; }
 
   /* 時間軸縮窄，卡片變寬 */
   .stop { padding-left: 38px; }
@@ -422,17 +398,63 @@ a { color: var(--green); }
   .stop:first-child::before { top: 16px; }
   .stop:last-child::before { height: 16px; }
   .num { left: 1px; top: 14px; width: 28px; height: 28px; font-size: 14px; }
-  .card { padding: 14px; scroll-margin-top: calc(46vh + 12px); }
+  .card { padding: 14px; scroll-margin-top: 76px; }
+  .card:hover { transform: none; }
+  .card h3 { text-wrap: pretty; }
+  .more ul { gap: 8px; }
+  .sources a { display: inline-block; padding: 6px 2px; }
+  .more-btn { min-height: 44px; padding: 0 16px; font-size: 14px; }
 
-  /* 點擊範圍 ≥ 44px */
-  .day-btn { min-height: 44px; padding: 0 18px; }
-  .seg { padding: 0; }
-  .seg button { min-height: 44px; padding: 0 14px; font-size: 14px; }
-  .theme-btn { width: 44px; height: 44px; }
-  .more-btn, .nav-here { min-height: 44px; padding: 0 16px; font-size: 14px; }
-  .nav-here .lbl-long { display: none; }
-  .nav-here .lbl-short { display: inline; }
-  .stats { gap: 6px; }
+  /* 地圖：底部抽屜，收合時只露出一條 */
+  .map {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    height: min(64vh, 560px); height: min(64dvh, 560px);
+    border-radius: 22px 22px 0 0; overflow: hidden; background: var(--card-2);
+    box-shadow: 0 -10px 30px rgba(30, 20, 80, .28);
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+  }
+  .map.is-route-mode { height: min(80vh, 680px); height: min(80dvh, 680px); }
+  .map.is-collapsed { transform: translateY(calc(100% - var(--peek))); }
+  .map.is-collapsed .map__bar, .map.is-collapsed .route-list { visibility: hidden; }
+  .map__canvas { inset: var(--peek) 0 0 0; height: auto; }
+  .sheet-head {
+    display: flex; align-items: center; gap: 12px; position: absolute; top: 0; left: 0; right: 0; z-index: 960;
+    height: var(--peek); padding: 10px 12px env(safe-area-inset-bottom, 0px) 16px;
+    background: var(--card); color: var(--ink); border-bottom: 1px solid var(--line); cursor: pointer;
+  }
+  .sheet-head::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--line); }
+  .sheet-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .sheet-title .mt-num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: var(--on-green); font-size: 13px; font-weight: 700; }
+  .sheet-title .mt-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .map-toggle {
+    display: flex; position: static; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0;
+    background: var(--btn-ink); color: var(--btn-ink-fg); font-family: var(--sans); font-size: 14px; font-weight: 600;
+    white-space: nowrap; cursor: pointer; box-shadow: none;
+  }
+  .map__bar { top: auto; left: 8px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); gap: 6px; max-width: calc(100% - 16px); flex-wrap: wrap; }
+  .status { position: absolute; left: 0; bottom: 100%; margin-bottom: 8px; width: max-content; max-width: 100%; }
+  .btn { min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .map__bar .lbl-long { display: none; }
+  .map__bar .lbl-short { display: inline; }
+  .route-list {
+    top: calc(var(--peek) + 8px); bottom: auto; left: 8px; right: auto; width: calc(100% - 16px);
+    max-height: calc(100% - var(--peek) - 84px); border-radius: 14px;
+  }
+  .route-list__head { min-height: 52px; }
+  .route-list__title { cursor: pointer; }
+  .route-list__fold { width: 44px; height: 44px; }
+  .route-list .seg button { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  .rl-item { padding: 10px 8px; }
+  .leaflet-control-zoom { display: none; }
+}
+@media (max-width: 860px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .toolbar { background: rgba(36, 33, 72, .84); }
+}
+@media (max-width: 360px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 </style>
 </head>
@@ -472,7 +494,10 @@ a { color: var(--green); }
   </aside>
 
   <main class="map" id="map-wrap">
-    <button type="button" class="map-toggle" id="map-toggle" aria-expanded="true"></button>
+    <div class="sheet-head" id="sheet-head">
+      <span class="sheet-title" id="sheet-title"></span>
+      <button type="button" class="map-toggle" id="map-toggle" aria-expanded="false" aria-controls="map"></button>
+    </div>
     <div id="map" class="map__canvas"></div>
 
     <div class="route-list" id="route-list" hidden>
@@ -623,26 +648,26 @@ const UI = {
   zh: { tbd: "待補", tbdDate: "日期待補", stops: "STOPS", km: "KM", drive: "DRIVE", checkin: "CHECK-IN",
         more: "詳細介紹 / 歷史故事", less: "收合介紹", moreTbd: "介紹待補。", sources: "資料來源：",
         transitTbd: "交通方式・車程・距離 待補", drivePre: "開車約 ", minUnit: "分鐘", estimate: "（路線估算）",
-        locate: "📍 我的即時位置", locateShort: "📍 定位", openMapShort: "Google", routeShort: "🗺️ 路線", navHere: "導航到這裡", navHereShort: "導航", mapLabel: "地圖", locating: "定位中…", openMap: "在 Google 地圖開啟",
+        locate: "📍 我的即時位置", locateShort: "📍 定位", openMapShort: "Google", routeShort: "🗺️ 路線", locating: "定位中…", openMap: "在 Google 地圖開啟",
         routeBtn: "🗺️ 全部路線圖", rlTitle: "司機路線總覽", scopeDay: "當日", scopeAll: "全部",
         navAll: "🧭 Google Maps 多點導航", navNone: "這段路線沒有可導航的座標",
         next: "下一站：", end: "終點", noCoord: "地點待補，不在地圖上", rlNote: "箭頭＝行進方向；顏色＝不同天。",
         dirs: ["北", "東北", "東", "東南", "南", "西南", "西", "西北"], toward: "往",
         noGeo: "這個瀏覽器不支援定位", geoFail: "無法取得位置（請允許定位權限，或改用 https 開啟）",
         here: "已顯示你目前的位置", noPlace: "這一站的地點待補，地圖不移動", mapFail: "地圖載入失敗（需要網路連線）",
-        mapShow: "展開 ▾", mapHide: "收合 ▴", dark: "切換深色模式", light: "切換淺色模式",
+        mapShow: "展開地圖 ▴", mapHide: "收合 ▾", dark: "切換深色模式", light: "切換淺色模式",
         fold: "收合清單", unfold: "展開清單", days: "日期", me: "你在這裡", stopsUnit: "STOPS" },
   en: { tbd: "TBD", tbdDate: "Date TBD", stops: "STOPS", km: "KM", drive: "DRIVE", checkin: "CHECK-IN",
         more: "More info / history", less: "Show less", moreTbd: "Details to be added.", sources: "Sources: ",
         transitTbd: "Route · time · distance TBD", drivePre: "Drive ~", minUnit: "min", estimate: " (estimate)",
-        locate: "📍 My location", locateShort: "📍 Locate", openMapShort: "Google", routeShort: "🗺️ Route", navHere: "Navigate here", navHereShort: "Go", mapLabel: "Map", locating: "Locating…", openMap: "Open in Google Maps",
+        locate: "📍 My location", locateShort: "📍 Locate", openMapShort: "Google", routeShort: "🗺️ Route", locating: "Locating…", openMap: "Open in Google Maps",
         routeBtn: "🗺️ Full route", rlTitle: "Driver's route", scopeDay: "Day", scopeAll: "All",
         navAll: "🧭 Multi-stop navigation", navNone: "No mappable stops on this route",
         next: "Next: ", end: "Last stop", noCoord: "Location TBD — not on the map", rlNote: "Arrows show direction; colours mark each day.",
         dirs: ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"], toward: "heading",
         noGeo: "Geolocation isn't supported in this browser", geoFail: "Couldn't get your location (allow location access, or open via https)",
         here: "Showing your current location", noPlace: "Location for this stop is TBD", mapFail: "Map failed to load (needs an internet connection)",
-        mapShow: "Show ▾", mapHide: "Hide ▴", dark: "Switch to dark mode", light: "Switch to light mode",
+        mapShow: "Show map ▴", mapHide: "Hide ▾", dark: "Switch to dark mode", light: "Switch to light mode",
         fold: "Collapse list", unfold: "Expand list", days: "Days", me: "You are here", stopsUnit: "STOPS" }
 };
 const DAY_COLORS = ["#5257c4", "#b5527f", "#1d5f8f", "#855700", "#1f8a4a"];
@@ -752,7 +777,6 @@ function renderDay() {
           ${pills ? `<div class="pills">${pills}</div>` : ""}
           <div class="card-actions">
             <button type="button" class="more-btn" aria-expanded="false" aria-controls="more-${i}">${ui("more")}</button>
-            ${hasPos(s) ? `<a class="nav-here" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${s.lat},${s.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${lbl(ui("navHere"), ui("navHereShort"))}</a>` : ""}
           </div>
           <div class="more" id="more-${i}" hidden>${body}${src}</div>
         </article>
@@ -899,7 +923,7 @@ function fitAll(bounds) {
   if (!map || !bounds.length) return;
   const isMobile = matchMedia("(max-width: 860px)").matches;
   const leftPad = routeMode && !isMobile && !$("route-list").classList.contains("is-folded") ? 360 : 40;
-  const pad = isMobile ? { paddingTopLeft: [28, 72], paddingBottomRight: [28, routeMode ? sheetH() + 24 : 40] }
+  const pad = isMobile ? { paddingTopLeft: [28, routeMode ? sheetH() + 24 : 40], paddingBottomRight: [28, 80] }
                        : { paddingTopLeft: [leftPad, 50], paddingBottomRight: [40, 80] };
   map.flyToBounds(L.latLngBounds(bounds), { ...pad, maxZoom: 15, duration: .7 });
 }
@@ -969,7 +993,7 @@ function focusRouteStop(key) {
 function fitPair(path) {
   const isMobile = matchMedia("(max-width: 860px)").matches;
   const leftPad = !isMobile && !$("route-list").classList.contains("is-folded") ? 360 : 40;
-  const pad = isMobile ? { paddingTopLeft: [28, 72], paddingBottomRight: [28, sheetH() + 24] }
+  const pad = isMobile ? { paddingTopLeft: [28, sheetH() + 24], paddingBottomRight: [28, 80] }
                        : { paddingTopLeft: [leftPad, 50], paddingBottomRight: [40, 80] };
   map.flyToBounds(L.latLngBounds(path), { ...pad, maxZoom: 15, duration: .6 });
 }
@@ -1068,14 +1092,10 @@ $("locate-btn").addEventListener("click", () => {
 const isMobile = () => matchMedia("(max-width: 860px)").matches;
 function updateMapToggle() {
   const collapsed = $("map-wrap").classList.contains("is-collapsed");
-  const t = $("map-toggle");
-  if (collapsed) {
-    const s = day().stops[activeIdx];
-    t.innerHTML = `<span class="mt-label">${ui("mapLabel")}<span class="mt-num">${activeIdx + 1}</span>${esc(tx(s && s.name) || "")}</span><span class="mt-act">${ui("mapShow")}</span>`;
-  } else {
-    t.textContent = ui("mapHide");
-  }
-  t.setAttribute("aria-expanded", String(!collapsed));
+  const s = day().stops[activeIdx];
+  $("sheet-title").innerHTML = s ? `<span class="mt-num">${activeIdx + 1}</span><span class="mt-name">${esc(tx(s.name) || "")}</span>` : "";
+  $("map-toggle").textContent = collapsed ? ui("mapShow") : ui("mapHide");
+  $("map-toggle").setAttribute("aria-expanded", String(!collapsed));
 }
 // 地圖尺寸改變後：重算大小，必要時重新對焦（路線模式看全部、一般模式看目前這站）
 function afterMapResize(refocus) {
@@ -1092,9 +1112,13 @@ function expandMapOnMobile(refocus = true) {
   if (!isMobile() || !$("map-wrap").classList.contains("is-collapsed")) return;
   $("map-wrap").classList.remove("is-collapsed"); updateMapToggle(); afterMapResize(refocus);
 }
-$("map-toggle").addEventListener("click", () => {
-  const willOpen = $("map-wrap").classList.contains("is-collapsed");
-  $("map-wrap").classList.toggle("is-collapsed"); updateMapToggle(); afterMapResize(willOpen);
+function toggleDrawer(open) {
+  const willOpen = open ?? $("map-wrap").classList.contains("is-collapsed");
+  $("map-wrap").classList.toggle("is-collapsed", !willOpen); updateMapToggle(); afterMapResize(willOpen);
+}
+$("sheet-head").addEventListener("click", () => toggleDrawer());
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && isMobile() && !$("map-wrap").classList.contains("is-collapsed")) toggleDrawer(false);
 });
 
 /* ---------- 深色模式 ---------- */
@@ -1125,7 +1149,8 @@ function switchDay(di, si = 0) {
   renderHeader(); renderDay();
   if (routeMode) { renderRouteList(); drawMap(); setActive(si, true); }
   else { drawMap(); setActive(si, true); }
-  document.querySelector(".panel").scrollTo({ top: 0, behavior: "smooth" });
+  if (isMobile()) document.querySelector(".daybox").scrollIntoView({ behavior: "smooth", block: "start" });
+  else document.querySelector(".panel").scrollTo({ top: 0, behavior: "smooth" });
 }
 $("lang-seg").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-lang]");
@@ -1154,10 +1179,6 @@ $("stops").addEventListener("click", (e) => {
   const card = e.target.closest(".card");
   if (!card) return;
   setActive(Number(card.dataset.i));
-  if (isMobile() && $("map-wrap").classList.contains("is-collapsed")) {
-    expandMapOnMobile(true);
-    setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
-  }
 });
 $("stops").addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) {
