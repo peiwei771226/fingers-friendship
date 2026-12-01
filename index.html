@@ -381,9 +381,11 @@ a { color: var(--green); }
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   }
   :root[data-theme="dark"] .toolbar { background: rgba(36, 33, 72, .84); }
-  .day-btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .toolbar { gap: 8px; }
+  .days { gap: 6px; }
+  .day-btn { min-height: 44px; padding: 0 11px; font-size: 15px; }
   .seg { padding: 0; }
-  .seg button { min-height: 44px; padding: 0 14px; font-size: 14.5px; }
+  .seg button { min-height: 44px; padding: 0 12px; font-size: 14.5px; }
   .theme-btn { width: 44px; height: 44px; font-size: 18px; }
 
   /* 每日摘要 */
@@ -560,7 +562,7 @@ const TRIP = {
   eyebrow: "2026/12/12–13",
   title: { zh: "十指緊扣之旅", en: "Hand in Hand Trip" },
   subtitle: null,
-  footer: "MADE FOR POTTER　·　TAIWAN 2026",
+  footer: "十指緊扣之旅　·　2026 畢業旅行",
   days: [
     {
       tab: { zh: "12/12 六", en: "Dec 12 Sat" },
@@ -665,6 +667,32 @@ const TRIP = {
           pills: [{ text: { zh: "山路約 42 分鐘", en: "~42 min on mountain roads" }, warn: true }, { text: { zh: "只供早餐", en: "Breakfast only" } }],
           query: "萱草森林鄉村民宿",
           lat: 24.53466, lng: 120.96264   // 訂房網頁原始碼座標（FunTime 與山富兩家一致）
+        }
+      ]
+    },
+    {
+      tab: { zh: "12/13 日", en: "Dec 13 Sun" },
+      label: "DAY 02",
+      title: { zh: "苗栗市：水上人家", en: "Miaoli City: 水上人家" },
+      subtitle: { zh: "苗栗隱藏奇異早餐——炸鴨血（各車自由選擇）", en: "Miaoli's hidden quirky breakfast — fried duck blood (optional, each car decides)" },
+      stats: { km: null, drive: null, checkin: null },
+      statsNote: null,
+      stops: [
+        {
+          time: null, kind: { zh: "早餐（自由選擇）", en: "Breakfast (optional)" },
+          name: { zh: "水上人家", en: "水上人家 (Shuishang Renjia)" },
+          desc: {
+            zh: "苗栗隱藏奇異早餐：炸鴨血。各車自由選擇要不要吃。",
+            en: "Miaoli's hidden quirky breakfast: fried duck blood. Each car decides whether to go."
+          },
+          more: [
+            { zh: "地址：<strong>苗栗縣苗栗市新苗里天雲街 3 號</strong>", en: "Address: <strong>No. 3, Tianyun St., Xinmiao Village, Miaoli City</strong>" },
+            { zh: "營業時間、公休日：待補。", en: "Opening hours / closing days: TBD." }
+          ],
+          sources: null,
+          pills: [{ text: { zh: "各車自由選擇", en: "Optional — each car decides" } }],
+          query: "水上人家 苗栗市天雲街3號",
+          lat: 24.55201, lng: 120.81712   // 門牌座標（OpenStreetMap：天雲街 3 號）
         }
       ]
     }
