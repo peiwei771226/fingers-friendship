@@ -486,6 +486,90 @@ a { color: var(--green); }
 /* 標題字：直接從手繪圖擷取的手寫字（白字透明底），文字版留給讀屏與分頁標題 */
 .hero-text .title-art { display: block; width: min(62%, 260px); height: auto; margin: 0 auto; filter: drop-shadow(0 2px 10px rgba(20, 15, 70, .55)); }
 @media (max-width: 860px) { .hero-text .title-art { width: min(58%, 220px); } .hero-text { padding-top: 12px; } }
+
+/* ================= 公帳 ================= */
+:root { --ok-ink: #1f7a4a; --bad-ink: #b23a52; }
+:root[data-theme="dark"] { --ok-ink: #9be8c1; --bad-ink: #ffa3b4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok-ink: #9be8c1; --bad-ink: #ffa3b4; } }
+.day-btn--ledger { display: inline-flex; align-items: center; gap: 6px; }
+.day-btn--ledger svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ledger { display: grid; gap: 16px; }
+/* 日期＋公帳分頁佔第一行，語言／深色切換換到第二行靠右（三個分頁才不會被擠出畫面） */
+.toolbar { flex-wrap: wrap; row-gap: 8px; }
+.toolbar .days { flex: 1 1 100%; }
+.toolbar #lang-seg { margin-left: auto; }
+.ledger[hidden] { display: none; }
+.lg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lg-stats .stat { padding: 12px 4px 8px; }
+.lg-stats .stat__num { font-size: 20px; margin-top: 0; }
+.lg-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--on-grad-2); }
+.lg-status.is-warn { color: #ffd27a; }
+.lg-refresh {
+  min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+  border: 1px solid var(--frost-line); background: rgba(255,255,255,.14); color: var(--on-grad);
+}
+.lg-card {
+  padding: 16px; color: var(--ink); background: var(--card); border: 1px solid rgba(255,255,255,.7); border-radius: 18px;
+  box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.lg-card :focus-visible { outline: 3px solid var(--green-2); outline-offset: 2px; }
+.lg-card h3 { font-family: var(--round); font-weight: 400; font-size: 19px; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }
+.lg-card h4 { margin: 16px 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.lg-field { display: grid; gap: 4px; margin-bottom: 16px; }
+.lg-field > label, .lg-legend { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.lg-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.lg-input {
+  width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 16px;
+  border: 1.5px solid var(--line); background: #fff; color: #1d1b2e;
+}
+textarea.lg-input { min-height: 96px; resize: vertical; line-height: 1.6; }
+.lg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.lg-chip {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-size: 14px;
+  border: 1.5px solid var(--line); background: var(--card-2); color: var(--ink-soft);
+}
+.lg-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.lg-chip--all { border-style: dashed; background: transparent; color: var(--green); }
+.lg-hint { margin-top: 4px; font-size: 12.5px; color: var(--ink-mute); }
+.lg-submit { width: 100%; justify-content: center; min-height: 48px; font-size: 16px; }
+.lg-msg { padding: 8px 12px; border-radius: 10px; font-size: 13.5px; margin-bottom: 12px; background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn-ink); }
+.lg-msg:empty { display: none; }
+.lg-empty { padding: 16px; text-align: center; border: 1.5px dashed var(--line); border-radius: 14px; color: var(--ink-mute); font-size: 14px; }
+.lg-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lg-table th { padding: 4px 4px 8px; text-align: right; font-size: 12px; font-weight: 600; color: var(--ink-mute); border-bottom: 1px solid var(--line); }
+.lg-table td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.lg-table th:first-child, .lg-table td:first-child { text-align: left; white-space: normal; }
+.lg-table tr:last-child td { border-bottom: 0; }
+.lg-pos { color: var(--ok-ink); font-weight: 600; }
+.lg-neg { color: var(--bad-ink); font-weight: 600; }
+.lg-tr { list-style: none; display: grid; gap: 8px; }
+.lg-tr li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--card-2); font-size: 14.5px; }
+.lg-tr .amt { margin-left: auto; font-weight: 700; color: var(--green); }
+.lg-list { list-style: none; display: grid; }
+.lg-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.lg-list li:last-child { border-bottom: 0; }
+.lg-list .nm { font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.lg-list .sub { font-size: 12.5px; color: var(--ink-mute); }
+.lg-list .amt { font-size: 16px; font-weight: 600; color: var(--ink); }
+.lg-tag { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn-ink); }
+.lg-del {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid var(--line); background: transparent; color: var(--ink-mute);
+}
+.lg-del svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.lg-del:hover { color: var(--bad-ink); border-color: var(--bad-ink); }
+.lg-fold > summary { cursor: pointer; font-family: var(--round); font-size: 17px; color: var(--ink); list-style: none; display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.lg-fold > summary::-webkit-details-marker { display: none; }
+.lg-fold > summary::after { content: "▾"; margin-left: auto; color: var(--ink-mute); }
+.lg-fold[open] > summary::after { content: "▴"; }
+.lg-fold[open] > summary { margin-bottom: 12px; }
+.lg-fold .btn { margin-top: 8px; }
+@media (max-width: 860px) {
+  .daybox, .card, .ledger { scroll-margin-top: 132px; }
+  body.is-ledger .map { display: none; }
+  body.is-ledger .panel { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .lg-row { grid-template-columns: 1fr; gap: 0; }
+}
 </style>
 </head>
 <body>
@@ -511,7 +595,7 @@ a { color: var(--green); }
       <button type="button" class="theme-btn" id="theme-btn">🌙</button>
     </div>
 
-    <section aria-live="polite">
+    <section id="day-view" aria-live="polite">
       <div class="daybox">
         <h2 id="day-title"></h2>
         <p class="day-label" id="day-label"></p>
@@ -521,6 +605,8 @@ a { color: var(--green); }
       </div>
       <ol class="timeline" id="stops"></ol>
     </section>
+
+    <section class="ledger" id="ledger" hidden></section>
 
     <footer class="footer" id="footer"></footer>
   </aside>
@@ -808,7 +894,8 @@ function renderHeader() {
   document.querySelectorAll("#lang-seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("days").setAttribute("aria-label", ui("days"));
   $("days").innerHTML = TRIP.days.map((d, i) =>
-    `<button type="button" role="tab" class="day-btn" data-day="${i}" aria-selected="${i === dayIdx}">${tx(d.tab) ?? ui("tbdDate")}</button>`).join("");
+    `<button type="button" role="tab" class="day-btn" data-day="${i}" aria-selected="${view === "day" && i === dayIdx}">${tx(d.tab) ?? ui("tbdDate")}</button>`).join("")
+    + `<button type="button" role="tab" class="day-btn day-btn--ledger" data-view="ledger" aria-selected="${view === "ledger"}">${LG_ICONS.wallet}${lg("tab")}</button>`;
   $("locate-btn").innerHTML = lbl(ui("locate"), ui("locateShort"));
   $("open-link").innerHTML = lbl(ui("openMap"), ui("openMapShort"));
   $("route-btn").innerHTML = lbl(ui("routeBtn"), ui("routeShort"));
@@ -1231,6 +1318,7 @@ if (mq.addEventListener) mq.addEventListener("change", updateThemeBtn);
 
 /* ---------- 事件 ---------- */
 function switchDay(di, si = 0) {
+  if (view !== "day") setView("day");
   dayIdx = di; activeIdx = si;
   renderHeader(); renderDay();
   if (routeMode) { renderRouteList(); drawMap(); setActive(si, true); }
@@ -1243,12 +1331,15 @@ $("lang-seg").addEventListener("click", (e) => {
   if (!b || b.dataset.lang === lang) return;
   lang = b.dataset.lang; store.set("trip.lang", lang);
   renderHeader(); renderDay();
+  if (view === "ledger") renderLedger();
   if (routeMode) renderRouteList();
   drawMap();
 });
 $("days").addEventListener("click", (e) => {
   const b = e.target.closest(".day-btn");
-  if (b) switchDay(Number(b.dataset.day));
+  if (!b) return;
+  if (b.dataset.view === "ledger") { if (view !== "ledger") setView("ledger"); return; }
+  switchDay(Number(b.dataset.day));
 });
 $("stops").addEventListener("click", (e) => {
   const more = e.target.closest(".more-btn");
@@ -1300,8 +1391,338 @@ $("rl-body").addEventListener("click", (e) => {
   focusRouteStop(b.dataset.key);
 });
 
+/* =========================================================
+   公帳：資料存在 Google 試算表（Apps Script 網頁應用程式，程式在 ledger/Code.gs）。
+   LEDGER_API 填部署後的 …/exec 網址；空字串時只存在這支手機。
+   沒網路時新增／刪除會先排隊（localStorage），連上後自動補傳；每筆有自己的 id，重送不會重複記。
+   ========================================================= */
+const LEDGER_API = "";
+const LG = {
+  zh: { tab: "公帳", title: "公帳", unit: "筆", total: "總支出", avg: "每人平均", people: "人數",
+        note: "每筆可以只勾部分人分攤；結算四捨五入到元。",
+        addTitle: "記一筆", item: "項目", itemPh: "例：擂茶、加油、停車", amount: "金額（元）", payer: "誰付的", pick: "請選擇",
+        split: "分給誰", all: "全選", submit: "記下來",
+        settle: "結算", colName: "姓名", colPaid: "已付", colShare: "應分攤", colNet: "差額",
+        transfers: "誰要給誰", noTransfers: "目前大家打平，不用轉帳。", give: "給",
+        list: "明細", empty: "還沒有記錄，從上面「記一筆」開始。", paidBy: "付", splitN: (n) => `${n} 人分`, del: "刪除這筆",
+        delConfirm: (s) => `確定刪除「${s}」？`, pendingTag: "未上傳",
+        members: "成員", membersHint: "一行一個名字，或用「、」隔開。改名字不會改到已記的帳。", saveMembers: "儲存成員",
+        needMembers: "還沒有成員。先打開最下面的「成員」，把大家的名字加進去。",
+        syncing: "同步中…", synced: (t) => `已同步 ${t}`, pendingN: (n) => `還有 ${n} 筆未上傳，有網路會自動補傳`,
+        err: "連不上試算表，資料先存在這支手機", refresh: "重新整理", local: "還沒連上 Google 試算表：目前只存在這支手機，別人看不到。",
+        errItem: "請填項目", errAmount: "金額要大於 0", errPayer: "請選誰付的", errSplit: "至少勾一個人分攤",
+        rejected: (m) => `有一筆被試算表拒收：${m}` },
+  en: { tab: "Kitty", title: "Shared kitty", unit: "items", total: "Total spent", avg: "Per person", people: "People",
+        note: "Each item can be split among some people only; settlement is rounded to whole dollars.",
+        addTitle: "Add an expense", item: "What", itemPh: "e.g. leicha, fuel, parking", amount: "Amount (TWD)", payer: "Paid by", pick: "Choose",
+        split: "Split between", all: "All", submit: "Add",
+        settle: "Balances", colName: "Name", colPaid: "Paid", colShare: "Share", colNet: "Net",
+        transfers: "Who pays whom", noTransfers: "Everyone is square — no transfers needed.", give: "→",
+        list: "Expenses", empty: "Nothing yet — add the first expense above.", paidBy: "paid", splitN: (n) => `split ${n} ways`, del: "Delete this item",
+        delConfirm: (s) => `Delete “${s}”?`, pendingTag: "Not uploaded",
+        members: "Members", membersHint: "One name per line (or separated by 、). Renaming does not change past entries.", saveMembers: "Save members",
+        needMembers: "No members yet. Open “Members” at the bottom and add everyone's names.",
+        syncing: "Syncing…", synced: (t) => `Synced ${t}`, pendingN: (n) => `${n} not uploaded yet — will retry when online`,
+        err: "Can't reach the sheet — saved on this phone for now", refresh: "Refresh", local: "Not connected to the Google Sheet: entries stay on this phone only.",
+        errItem: "Enter what it was for", errAmount: "Amount must be more than 0", errPayer: "Choose who paid", errSplit: "Pick at least one person",
+        rejected: (m) => `The sheet rejected an entry: ${m}` }
+};
+const LG_ICONS = {
+  wallet: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/><path d="M6 6l9-3 1.5 3"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>'
+};
+const lg = (k, ...a) => { const v = LG[lang][k]; return typeof v === "function" ? v(...a) : v; };
+
+let view = location.hash === "#ledger" ? "ledger" : "day";
+const lgLoad = (k, d) => { try { const v = JSON.parse(store.get(k)); return v ?? d; } catch { return d; } };
+let lgData = lgLoad("trip.ledger.cache", { members: [], items: [] });
+let lgPending = lgLoad("trip.ledger.pending", []);
+let lgSynced = store.get("trip.ledger.syncedAt");
+let lgState = "idle";          // idle | loading | error
+let lgSplit = null;            // 表單「分給誰」目前勾選；null＝全員
+let lgBusy = false, lgAgain = false, lgNotice = "";
+
+function lgSave() {
+  store.set("trip.ledger.cache", JSON.stringify(lgData));
+  store.set("trip.ledger.pending", JSON.stringify(lgPending));
+}
+// 畫面用的資料＝試算表最新資料＋還沒上傳的操作
+function lgView() {
+  let members = lgData.members.slice(), items = lgData.items.slice();
+  const pendingIds = new Set();
+  lgPending.forEach((op) => {
+    if (op.action === "add" && !items.some((x) => x.id === op.item.id)) { items.push(op.item); pendingIds.add(op.item.id); }
+    else if (op.action === "delete") items = items.filter((x) => x.id !== op.id);
+    else if (op.action === "setMembers") members = op.members.slice();
+  });
+  items.sort((a, b) => String(b.time).localeCompare(String(a.time)));
+  return { members, items, pendingIds };
+}
+function lgBalances(v) {
+  const bal = new Map();
+  v.members.forEach((m) => bal.set(m, { paid: 0, share: 0 }));
+  const get = (n) => { if (!bal.has(n)) bal.set(n, { paid: 0, share: 0 }); return bal.get(n); };
+  v.items.forEach((it) => {
+    get(it.payer).paid += it.amount;
+    const n = it.split.length;
+    it.split.forEach((p) => { get(p).share += it.amount / n; });
+  });
+  return bal;
+}
+// 最少筆數的轉帳建議：欠最多的先還給應收最多的
+function lgTransfers(bal) {
+  const cr = [], dr = [];
+  bal.forEach((b, name) => {
+    const net = Math.round(b.paid - b.share);
+    if (net > 0) cr.push({ name, amt: net }); else if (net < 0) dr.push({ name, amt: -net });
+  });
+  cr.sort((a, b) => b.amt - a.amt); dr.sort((a, b) => b.amt - a.amt);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < dr.length && j < cr.length) {
+    const x = Math.min(dr[i].amt, cr[j].amt);
+    if (x > 0) out.push({ from: dr[i].name, to: cr[j].name, amt: x });
+    dr[i].amt -= x; cr[j].amt -= x;
+    if (!dr[i].amt) i++;
+    if (!cr[j].amt) j++;
+  }
+  return out;
+}
+const money = (n, dec = 0) => "$" + Number(n).toLocaleString("zh-TW", { minimumFractionDigits: 0, maximumFractionDigits: dec });
+const hhmm = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+const whenText = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : `${d.getMonth() + 1}/${d.getDate()} ${hhmm(d)}`; };
+
+async function lgCall(op) {
+  const res = op
+    ? await fetch(LEDGER_API, { method: "POST", body: JSON.stringify(op) })   // text/plain：不觸發 CORS 預檢
+    : await fetch(`${LEDGER_API}${LEDGER_API.includes("?") ? "&" : "?"}t=${Date.now()}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const j = await res.json();
+  if (!j.ok) { const e = new Error(j.error || "error"); e.server = true; throw e; }
+  return j;
+}
+async function lgSync() {
+  if (!LEDGER_API) return;
+  if (lgBusy) { lgAgain = true; return; }
+  lgBusy = true; lgState = "loading"; renderLedgerStatus();
+  try {
+    let j = null;
+    while (lgPending.length) {
+      try { j = await lgCall(lgPending[0]); }
+      catch (e) { if (!e.server) throw e; lgNotice = lg("rejected", e.message); }
+      lgPending.shift(); lgSave();
+    }
+    if (!j) j = await lgCall(null);
+    lgData = { members: j.members || [], items: j.items || [] };
+    lgSynced = new Date().toISOString(); store.set("trip.ledger.syncedAt", lgSynced);
+    lgState = "idle"; lgSave();
+  } catch (e) {
+    lgState = "error";
+  } finally {
+    lgBusy = false;
+    if (view === "ledger") renderLedger();
+    if (lgAgain) { lgAgain = false; lgSync(); }
+  }
+}
+
+function renderLedgerStatus() {
+  const el = $("lg-status");
+  if (!el) return;
+  let msg, warn = false;
+  if (!LEDGER_API) { msg = lg("local"); warn = true; }
+  else if (lgState === "loading") msg = lg("syncing");
+  else if (lgState === "error") { msg = lg("err"); warn = true; }
+  else msg = lgSynced ? lg("synced", hhmm(new Date(lgSynced))) : "";
+  if (lgPending.length && LEDGER_API) { msg += ` · ${lg("pendingN", lgPending.length)}`; warn = true; }
+  el.classList.toggle("is-warn", warn);
+  el.innerHTML = `<span>${esc(msg)}</span>${LEDGER_API ? `<button type="button" class="lg-refresh" data-lg="refresh">${lg("refresh")}</button>` : ""}`;
+}
+
+function renderLedger() {
+  const box = $("ledger");
+  const keep = {
+    item: $("lg-item")?.value ?? "", amount: $("lg-amount")?.value ?? "", payer: $("lg-payer")?.value || store.get("trip.ledger.me") || "",
+    open: $("lg-members")?.open ?? false, membersText: $("lg-members")?.open ? $("lg-members-text").value : undefined
+  };
+  const v = lgView();
+  const total = v.items.reduce((s, it) => s + it.amount, 0);
+  const sel = lgSplit ? new Set(v.members.filter((m) => lgSplit.has(m))) : new Set(v.members);
+  const bal = lgBalances(v);
+  const tr = lgTransfers(bal);
+  const opt = (m) => `<option value="${esc(m)}"${m === keep.payer ? " selected" : ""}>${esc(m)}</option>`;
+
+  const form = v.members.length ? `
+      <p class="lg-msg" id="lg-msg" role="alert">${esc(lgNotice)}</p>
+      <div class="lg-field">
+        <label for="lg-item">${lg("item")}</label>
+        <input class="lg-input" id="lg-item" maxlength="60" autocomplete="off" placeholder="${esc(lg("itemPh"))}" value="${esc(keep.item)}">
+      </div>
+      <div class="lg-row">
+        <div class="lg-field">
+          <label for="lg-amount">${lg("amount")}</label>
+          <input class="lg-input" id="lg-amount" type="number" inputmode="decimal" min="0" step="any" value="${esc(keep.amount)}">
+        </div>
+        <div class="lg-field">
+          <label for="lg-payer">${lg("payer")}</label>
+          <select class="lg-input" id="lg-payer"><option value="">${lg("pick")}</option>${v.members.map(opt).join("")}</select>
+        </div>
+      </div>
+      <div class="lg-field" role="group" aria-labelledby="lg-split-l">
+        <span class="lg-legend" id="lg-split-l">${lg("split")}（${sel.size}/${v.members.length}）</span>
+        <div class="lg-chips">
+          ${v.members.map((m) => `<button type="button" class="lg-chip" data-member="${esc(m)}" aria-pressed="${sel.has(m)}">${esc(m)}</button>`).join("")}
+          <button type="button" class="lg-chip lg-chip--all" data-lg="all">${lg("all")}</button>
+        </div>
+        <p class="lg-hint" id="lg-each"></p>
+      </div>
+      <button type="submit" class="btn lg-submit">${lg("submit")}</button>`
+    : `<p class="lg-empty">${lg("needMembers")}</p>`;
+
+  const rows = [...bal.entries()].map(([name, b]) => {
+    const net = Math.round(b.paid - b.share);
+    const cls = net > 0 ? "lg-pos" : net < 0 ? "lg-neg" : "";
+    return `<tr><td>${esc(name)}</td><td>${money(b.paid)}</td><td>${money(b.share)}</td><td class="${cls}">${net > 0 ? "+" : net < 0 ? "−" : ""}${money(Math.abs(net))}</td></tr>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="daybox">
+      <h2>${lg("title")}</h2>
+      <p class="day-label">LEDGER · ${v.items.length} ${lg("unit")}</p>
+      <ul class="stats lg-stats">
+        <li class="stat"><span class="stat__num">${money(total)}</span><span class="stat__label">${lg("total")}</span></li>
+        <li class="stat"><span class="stat__num">${v.members.length ? money(total / v.members.length) : "—"}</span><span class="stat__label">${lg("avg")}</span></li>
+        <li class="stat"><span class="stat__num">${v.members.length}</span><span class="stat__label">${lg("people")}</span></li>
+      </ul>
+      <p class="lg-status" id="lg-status" role="status"></p>
+      <p class="stats-note">${lg("note")}</p>
+    </div>
+
+    <form class="lg-card" id="lg-form" novalidate>
+      <h3>${lg("addTitle")}</h3>
+      ${form}
+    </form>
+
+    <section class="lg-card" aria-labelledby="lg-settle-h">
+      <h3 id="lg-settle-h">${lg("settle")}</h3>
+      ${bal.size ? `<table class="lg-table">
+        <thead><tr><th scope="col">${lg("colName")}</th><th scope="col">${lg("colPaid")}</th><th scope="col">${lg("colShare")}</th><th scope="col">${lg("colNet")}</th></tr></thead>
+        <tbody>${rows}</tbody></table>` : `<p class="lg-empty">${lg("needMembers")}</p>`}
+      <h4>${lg("transfers")}</h4>
+      ${tr.length ? `<ol class="lg-tr">${tr.map((x) => `<li><span>${esc(x.from)}</span><span aria-hidden="true">→</span><span class="sr-only">${lg("give")}</span><span>${esc(x.to)}</span><span class="amt">${money(x.amt)}</span></li>`).join("")}</ol>`
+                  : `<p class="lg-hint">${lg("noTransfers")}</p>`}
+    </section>
+
+    <section class="lg-card" aria-labelledby="lg-list-h">
+      <h3 id="lg-list-h">${lg("list")}</h3>
+      ${v.items.length ? `<ul class="lg-list">${v.items.map((it) => `
+        <li>
+          <div>
+            <div class="nm">${esc(it.item)}${v.pendingIds.has(it.id) ? `<span class="lg-tag">${lg("pendingTag")}</span>` : ""}</div>
+            <div class="sub">${esc(it.payer)} ${lg("paidBy")} · ${it.split.length === v.members.length && v.members.every((m) => it.split.includes(m)) ? lg("splitN", it.split.length) : esc(it.split.join("、"))} · ${whenText(it.time)}</div>
+          </div>
+          <span class="amt">${money(it.amount, 2)}</span>
+          <button type="button" class="lg-del" data-del="${esc(it.id)}" aria-label="${esc(lg("del"))}：${esc(it.item)}">${LG_ICONS.trash}</button>
+        </li>`).join("")}</ul>` : `<p class="lg-empty">${lg("empty")}</p>`}
+    </section>
+
+    <details class="lg-card lg-fold" id="lg-members"${keep.open || !v.members.length ? " open" : ""}>
+      <summary>${lg("members")}（${v.members.length}）</summary>
+      <label class="lg-legend" for="lg-members-text">${lg("membersHint")}</label>
+      <textarea class="lg-input" id="lg-members-text" rows="5">${esc(keep.membersText ?? v.members.join("\n"))}</textarea>
+      <button type="button" class="btn" data-lg="save-members">${lg("saveMembers")}</button>
+    </details>`;
+  renderLedgerStatus();
+  renderLedgerHint();
+}
+
+function lgQueue(op) {
+  lgPending.push(op); lgSave();
+  renderLedger();
+  lgSync();
+}
+function lgAdd(e) {
+  e.preventDefault();
+  const v = lgView();
+  const item = $("lg-item").value.trim();
+  const amount = Math.round(Number($("lg-amount").value) * 100) / 100;
+  const payer = $("lg-payer").value;
+  const split = v.members.filter((m) => (lgSplit ? lgSplit.has(m) : true));
+  const err = !item ? ["errItem", "lg-item"] : !(amount > 0) ? ["errAmount", "lg-amount"] : !payer ? ["errPayer", "lg-payer"] : !split.length ? ["errSplit", null] : null;
+  if (err) { $("lg-msg").textContent = lg(err[0]); if (err[1]) $(err[1]).focus(); return; }
+  store.set("trip.ledger.me", payer);
+  lgNotice = ""; lgSplit = null;
+  $("lg-item").value = ""; $("lg-amount").value = "";
+  lgQueue({ action: "add", item: { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), time: new Date().toISOString(), item, amount, payer, split } });
+  $("lg-item")?.focus();
+}
+$("ledger").addEventListener("submit", (e) => { if (e.target.id === "lg-form") lgAdd(e); });
+$("ledger").addEventListener("input", (e) => { if (e.target.id === "lg-amount") renderLedgerHint(); });
+function renderLedgerHint() {
+  const hint = $("lg-each");
+  if (!hint) return;
+  const n = document.querySelectorAll("#lg-form .lg-chip[aria-pressed=true]").length;
+  const amt = Number($("lg-amount").value);
+  hint.textContent = n && amt > 0 ? `${money(amt / n, 2)} / ${lang === "en" ? "person" : "人"}` : "";
+}
+$("ledger").addEventListener("click", (e) => {
+  const chip = e.target.closest(".lg-chip[data-member]");
+  if (chip) {
+    const v = lgView();
+    if (!lgSplit) lgSplit = new Set(v.members);
+    const m = chip.dataset.member;
+    lgSplit.has(m) ? lgSplit.delete(m) : lgSplit.add(m);
+    renderLedger();
+    document.querySelector(`.lg-chip[data-member="${CSS.escape(m)}"]`)?.focus();
+    return;
+  }
+  const act = e.target.closest("[data-lg]")?.dataset.lg;
+  if (act === "all") { lgSplit = null; renderLedger(); document.querySelector('[data-lg="all"]')?.focus(); return; }
+  if (act === "refresh") { lgSync(); return; }
+  if (act === "save-members") {
+    const names = [...new Set($("lg-members-text").value.split(/[\n,，、]+/).map((s) => s.trim()).filter(Boolean))].slice(0, 50);
+    $("lg-members-text").value = names.join("\n");
+    lgSplit = null;
+    lgQueue({ action: "setMembers", members: names });
+    $("lg-members").open = false;
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    const id = del.dataset.del;
+    const it = lgView().items.find((x) => x.id === id);
+    if (!it || !confirm(lg("delConfirm", it.item))) return;
+    const i = lgPending.findIndex((op) => op.action === "add" && op.item.id === id);
+    if (i >= 0) { lgPending.splice(i, 1); lgSave(); renderLedger(); }   // 還沒上傳的：直接撤掉
+    else lgQueue({ action: "delete", id });
+  }
+});
+
+function setView(v) {
+  view = v;
+  document.body.classList.toggle("is-ledger", v === "ledger");
+  $("day-view").hidden = v === "ledger";
+  $("ledger").hidden = v !== "ledger";
+  history.replaceState(null, "", v === "ledger" ? "#ledger" : location.pathname + location.search);
+  renderHeader();
+  if (v === "ledger") {
+    renderLedger(); lgSync();
+    if (isMobile()) $("ledger").scrollIntoView({ block: "start" });
+  }
+}
+// 公帳開著時每 30 秒抓一次別人新記的（正在輸入就先不刷新，免得打到一半被清掉）
+setInterval(() => {
+  if (view !== "ledger" || document.hidden) return;
+  if (document.activeElement && document.activeElement.closest("#lg-form, #lg-members")) return;
+  lgSync();
+}, 30000);
+addEventListener("online", () => lgSync());
+addEventListener("hashchange", () => { if (location.hash === "#ledger" && view !== "ledger") setView("ledger"); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && view === "ledger") lgSync(); });
+
 renderHeader();
 renderDay();
+if (view === "ledger") setView("ledger");
+else if (lgPending.length) lgSync();
 /* 手機上 Google Maps 連結不要開新分頁：LINE、FB 等內建瀏覽器常把新分頁擋成空白 about:blank。
    改成同一頁跳轉（有裝 Google Maps App 會直接開 App），按返回就回到行程。 */
 document.addEventListener("click", (e) => {
