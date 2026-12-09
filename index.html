@@ -494,10 +494,6 @@ a { color: var(--green); }
 .day-btn--ledger { display: inline-flex; align-items: center; gap: 6px; }
 .day-btn--ledger svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ledger { display: grid; gap: 16px; }
-/* 日期＋公帳分頁佔第一行，語言／深色切換換到第二行靠右（三個分頁才不會被擠出畫面） */
-.toolbar { flex-wrap: wrap; row-gap: 8px; }
-.toolbar .days { flex: 1 1 100%; }
-.toolbar #lang-seg { margin-left: auto; }
 .ledger[hidden] { display: none; }
 .lg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lg-stats .stat { padding: 12px 4px 8px; }
@@ -565,7 +561,7 @@ textarea.lg-input { min-height: 96px; resize: vertical; line-height: 1.6; }
 .lg-fold[open] > summary { margin-bottom: 12px; }
 .lg-fold .btn { margin-top: 8px; }
 @media (max-width: 860px) {
-  .daybox, .card, .ledger { scroll-margin-top: 132px; }
+  .daybox, .card, .ledger { scroll-margin-top: 76px; }
   body.is-ledger .map { display: none; }
   body.is-ledger .panel { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
   .lg-row { grid-template-columns: 1fr; gap: 0; }
@@ -588,10 +584,6 @@ textarea.lg-input { min-height: 96px; resize: vertical; line-height: 1.6; }
 
     <div class="toolbar">
       <nav class="days" id="days" role="tablist"></nav>
-      <div class="seg" id="lang-seg" role="group" aria-label="語言 Language">
-        <button type="button" data-lang="zh" lang="zh-Hant">中文</button>
-        <button type="button" data-lang="en" lang="en">EN</button>
-      </div>
       <button type="button" class="theme-btn" id="theme-btn">🌙</button>
     </div>
 
@@ -856,7 +848,7 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
 };
-let lang = store.get("trip.lang") === "en" ? "en" : "zh";
+const lang = "zh";   // 只用中文版（英文字串留在資料裡，但不再提供切換）
 let dayIdx = 0;
 let activeIdx = 0;
 let routeMode = false;
@@ -891,7 +883,6 @@ function renderHeader() {
   $("trip-sub").textContent = tx(TRIP.subtitle) || "";
   $("trip-sub").hidden = !tx(TRIP.subtitle);
   $("footer").textContent = TRIP.footer;
-  document.querySelectorAll("#lang-seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("days").setAttribute("aria-label", ui("days"));
   $("days").innerHTML = TRIP.days.map((d, i) =>
     `<button type="button" role="tab" class="day-btn" data-day="${i}" aria-selected="${view === "day" && i === dayIdx}">${tx(d.tab) ?? ui("tbdDate")}</button>`).join("")
@@ -1326,15 +1317,6 @@ function switchDay(di, si = 0) {
   if (isMobile()) document.querySelector(".daybox").scrollIntoView({ behavior: "smooth", block: "start" });
   else document.querySelector(".panel").scrollTo({ top: 0, behavior: "smooth" });
 }
-$("lang-seg").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-lang]");
-  if (!b || b.dataset.lang === lang) return;
-  lang = b.dataset.lang; store.set("trip.lang", lang);
-  renderHeader(); renderDay();
-  if (view === "ledger") renderLedger();
-  if (routeMode) renderRouteList();
-  drawMap();
-});
 $("days").addEventListener("click", (e) => {
   const b = e.target.closest(".day-btn");
   if (!b) return;
